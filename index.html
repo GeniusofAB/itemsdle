@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITEMSDLE</title>
+  <link rel="icon" type="image/png" href="./assets/site_mini_logo.png">
+
+  <style>
+    :root {
+      --panel: rgba(4, 17, 21, 0.92);
+      --panel-2: rgba(6, 21, 27, 0.94);
+      --border: #285766;
+      --border-strong: #1c7188;
+      --border-soft: rgba(76, 132, 147, 0.55);
+      --text: #f2f3f1;
+      --muted: #a6abad;
+      --red: #8c2823;
+      --red-border: #b84b44;
+      --green: #05a865;
+      --green-border: #1de49a;
+      --orange: #92711e;
+      --orange-border: #c99b2d;
+      --gold: #e5c25a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #050b0d;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image:
+        linear-gradient(rgba(2, 7, 9, 0.36), rgba(2, 7, 9, 0.9)),
+        url("./assets/pc_bg.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        background-image:
+          linear-gradient(rgba(2, 7, 9, 0.38), rgba(2, 7, 9, 0.92)),
+          url("./assets/mobile_bg.jpg");
+      }
+    }
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      padding: 24px 10px 60px;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .top {
+      width: min(620px, 100%);
+      display: grid;
+      grid-template-columns: 54px 1fr 54px;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .top-btn {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: .96;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,.75));
+    }
+
+    .top-btn img {
+      width: 31px;
+      height: 31px;
+      object-fit: contain;
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 96px;
+      min-width: 0;
+    }
+
+    .logo-img {
+      height: 360px;
+      max-width: 1000px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,.78));
+    }
+
+    .fallback-logo {
+      font-family: Georgia, serif;
+      font-size: clamp(48px, 9vw, 78px);
+      line-height: 1;
+      letter-spacing: 2px;
+      color: #efe3bd;
+      text-shadow:
+        0 2px 2px #1c160f,
+        0 0 7px rgba(255, 244, 191, .34);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #f3f3ef;
+      font-size: 25px;
+      font-weight: 900;
+      cursor: pointer;
+      text-shadow: 0 2px 2px #000;
+    }
+
+    .modes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 27px;
+      margin: 0 0 22px;
+      height: 42px;
+    }
+
+    .mode {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,.75));
+    }
+
+    .mode img {
+      max-width: 32px;
+      max-height: 32px;
+      object-fit: contain;
+    }
+
+    .mode svg {
+      width: 31px;
+      height: 31px;
+      stroke: rgba(255,255,255,.92);
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .streak {
+      width: 43px;
+      height: 43px;
+    }
+
+    .streak img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .streak span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 1px;
+      font-weight: 900;
+      font-size: 17px;
+      color: #111;
+      text-shadow: 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .hero-box {
+      width: min(382px, calc(100vw - 28px));
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 0 10px 28px rgba(0,0,0,.45);
+      text-align: center;
+      padding: 17px 16px 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 24px;
+      line-height: 1.13;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #f5f5f1;
+      text-shadow: 0 2px 2px #000;
+    }
+
+    .hero-subtitle {
+      margin: 21px 0 0;
+      font-size: 16px;
+      line-height: 1.28;
+      text-transform: uppercase;
+      color: #a8abad;
+      font-weight: 800;
+    }
+
+    .search-wrap {
+      width: min(382px, calc(100vw - 28px));
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .search {
+      width: 100%;
+      min-height: 64px;
+      background: var(--panel-2);
+      border: 2px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0,0,0,.45);
+      display: grid;
+      grid-template-columns: 1fr 48px;
+      align-items: center;
+      padding: 10px 8px 10px 14px;
+      gap: 8px;
+    }
+
+    .search input {
+      width: 100%;
+      height: 40px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 35, 42, .72);
+      color: var(--text);
+      outline: none;
+      font-size: 15px;
+      padding: 0 11px;
+    }
+
+    .search input::placeholder {
+      color: #8e999d;
+    }
+
+    .send {
+      border: 0;
+      background: transparent;
+      color: #f2f2ee;
+      font-size: 36px;
+      line-height: 1;
+      cursor: pointer;
+      transform: translateY(-1px);
+      text-shadow: 0 1px 2px #000;
+    }
+
+    .send:disabled,
+    .search input:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    .suggestions {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% - 1px);
+      left: 0;
+      right: 0;
+      max-height: 260px;
+      overflow-y: auto;
+      background: rgba(5, 18, 23, .98);
+      border: 2px solid var(--border);
+      border-top: 0;
+      box-shadow: 0 15px 25px rgba(0,0,0,.5);
+      display: none;
+    }
+
+    .suggestions.visible {
+      display: block;
+    }
+
+    .suggestion {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 7px 11px;
+      cursor: pointer;
+      border-top: 1px solid rgba(65, 112, 124, .28);
+      color: #e9eeee;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .suggestion:hover,
+    .suggestion.active {
+      background: rgba(54, 96, 107, .42);
+    }
+
+    .suggestion img {
+      width: 34px;
+      height: 25px;
+      object-fit: contain;
+    }
+
+    .message {
+      min-height: 24px;
+      margin: 6px 0 16px;
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      text-shadow: 0 2px 2px #000;
+    }
+
+    .win {
+      color: var(--green-border);
+    }
+
+    .lose {
+      color: #ff7b6b;
+    }
+
+    .board {
+      width: min(770px, calc(100vw - 12px));
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .board.visible {
+      display: flex;
+    }
+
+    .guess-header,
+    .guess-row {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .guess-header {
+      align-items: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .guess-head-cell {
+      flex: 1 1 calc(12.5% - 4px);
+      min-width: 0;
+      height: 36px;
+      color: #f1f3f3;
+      font-size: 11px;
+      line-height: 1.04;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 0 3px 7px;
+      text-shadow: 0 2px 2px #000;
+      border-bottom: 4px solid rgba(255,255,255,.84);
+    }
+
+    .guesses {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .square {
+      flex: 1 1 calc(12.5% - 4px);
+      min-width: 0;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border: 2px solid rgba(47, 174, 170, .8);
+      background: rgba(8, 24, 30, .94);
+      box-shadow:
+        inset 0 0 16px rgba(255,255,255,.08),
+        0 2px 5px rgba(0,0,0,.45);
+      overflow: hidden;
+    }
+
+    .square-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5px;
+      text-align: center;
+      color: #fff;
+      font-size: clamp(10px, 1.55vw, 14px);
+      line-height: 1.08;
+      font-weight: 900;
+      text-shadow: 0 2px 2px rgba(0,0,0,.8);
+      word-break: break-word;
+    }
+
+    .square-content > div {
+      width: 100%;
+    }
+
+    .square-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .square-good {
+      background:
+        linear-gradient(145deg, rgba(0, 185, 104, .96), rgba(0, 128, 74, .96));
+      border-color: var(--green-border);
+    }
+
+    .square-bad {
+      background:
+        linear-gradient(145deg, rgba(130, 38, 34, .96), rgba(101, 27, 25, .96));
+      border-color: var(--red-border);
+    }
+
+    .square-near {
+      background:
+        linear-gradient(145deg, rgba(149, 112, 30, .96), rgba(119, 86, 18, .96));
+      border-color: var(--orange-border);
+    }
+
+    .square-img {
+      background: rgba(5, 17, 22, .94);
+      border-color: rgba(47, 174, 170, .9);
+    }
+
+    .square-arrow {
+      font-size: 18px;
+      margin-left: 2px;
+      opacity: .95;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      background: rgba(0,0,0,.68);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.visible {
+      display: flex;
+    }
+
+    .modal {
+      width: min(540px, 100%);
+      max-height: min(720px, calc(100vh - 36px));
+      overflow-y: auto;
+      background: rgba(5, 18, 23, .985);
+      border: 2px solid var(--border);
+      box-shadow: 0 18px 55px rgba(0,0,0,.72);
+      padding: 18px 18px 20px;
+      color: #eef2f2;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(76,132,147,.45);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 25px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 2px #000;
+    }
+
+    .modal-close {
+      border: 0;
+      background: transparent;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #dce4e5;
+    }
+
+    .modal-body h1,
+    .modal-body h2 {
+      font-family: Georgia, serif;
+      color: #f4f4ef;
+      margin: 15px 0 8px;
+    }
+
+    .modal-body h1:first-child {
+      margin-top: 0;
+    }
+
+    .modal-body ul {
+      padding-left: 22px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .stat-card {
+      border: 1px solid rgba(76,132,147,.55);
+      background: rgba(15,35,42,.58);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 2px 2px #000;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 4px;
+      color: #b8c0c2;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 760px) {
+      .board {
+        width: min(640px, calc(100vw - 8px));
+      }
+
+      .guess-head-cell {
+        height: 32px;
+        font-size: 9px;
+        padding-bottom: 5px;
+      }
+
+      .square-content {
+        font-size: clamp(8px, 2.1vw, 11px);
+        padding: 3px;
+      }
+
+      .square-arrow {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .page {
+        padding-top: 20px;
+      }
+
+      .top {
+        grid-template-columns: 44px 1fr 44px;
+      }
+
+      .logo-wrap {
+        height: 82px;
+      }
+
+      .logo-img {
+        height: 80px;
+        max-width: 310px;
+      }
+
+      .fallback-logo {
+        font-size: 46px;
+      }
+
+      .lang-btn {
+        font-size: 23px;
+      }
+
+      .modes {
+        gap: 21px;
+        margin-bottom: 20px;
+      }
+
+      .hero-title {
+        font-size: 22px;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="top">
+      <button class="top-btn" id="helpBtn" title="Как играть">
+        <img src="./assets/HelpButton.svg" alt="">
+      </button>
+
+      <div class="logo-wrap">
+        <img class="logo-img" src="./assets/logo.png" alt="ITEMSDLE"
+             onerror="this.remove(); document.querySelector('.fallback-logo').style.display='block';">
+        <div class="fallback-logo" style="display:none;">ITEMSDLE</div>
+      </div>
+
+      <button class="lang-btn" id="langBtn" title="Сменить язык">RU</button>
+    </header>
+
+    <nav class="modes" aria-label="modes">
+      <button class="mode" id="statsBtn" title="Статистика">
+        <img src="./assets/StatsButton.svg" alt="">
+      </button>
+
+      <button class="mode streak" id="streakBtn" title="Винстрик">
+        <img src="./assets/Streak.gif" alt="">
+        <span id="streakNumber">0</span>
+      </button>
+
+      <button class="mode" id="itemsModeBtn" title="Items mode">
+        <svg viewBox="0 0 32 32">
+          <rect x="7" y="6" width="14" height="20" rx="1"></rect>
+          <path d="M21 10h5v13h-5"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <section class="hero-box">
+      <h1 class="hero-title" data-i18n="title">УГАДАЙ СЕГОДНЯШНИЙ<br>ПРЕДМЕТ ИЗ DOTA 2!</h1>
+      <p class="hero-subtitle" data-i18n="subtitle">ВВЕДИТЕ ЛЮБОЙ ПРЕДМЕТ,<br>ЧТОБЫ НАЧАТЬ.</p>
+    </section>
+
+    <section class="search-wrap">
+      <div class="search">
+        <input id="itemInput" autocomplete="off" placeholder="Введите имя предмета...">
+        <button class="send" id="sendBtn" title="Проверить">▷</button>
+      </div>
+      <div class="suggestions" id="suggestions"></div>
+    </section>
+
+    <div class="message" id="message"></div>
+
+    <section class="board" id="board">
+      <div class="guess-header" id="guessHeader"></div>
+      <div class="guesses" id="guesses"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <section class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle">Modal</h2>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </section>
+  </div>
+
+  <script>
+    const JSON_PATH = "./items.json";
+
+    const PROGRESS_KEY = "itemsdle_progress_v3";
+    const STATS_KEY = "itemsdle_stats_v3";
+    const LANG_KEY = "itemsdle_lang_v1";
+
+    const input = document.getElementById("itemInput");
+    const suggestions = document.getElementById("suggestions");
+    const sendBtn = document.getElementById("sendBtn");
+    const board = document.getElementById("board");
+    const guessesEl = document.getElementById("guesses");
+    const guessHeader = document.getElementById("guessHeader");
+    const messageEl = document.getElementById("message");
+    const streakNumber = document.getElementById("streakNumber");
+
+    const helpBtn = document.getElementById("helpBtn");
+    const statsBtn = document.getElementById("statsBtn");
+    const streakBtn = document.getElementById("streakBtn");
+    const itemsModeBtn = document.getElementById("itemsModeBtn");
+    const langBtn = document.getElementById("langBtn");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+
+    let lang = localStorage.getItem(LANG_KEY) || "ru";
+    let items = [];
+    let answer = null;
+    let guessed = new Set();
+    let selectedSuggestionIndex = -1;
+    let currentSuggestions = [];
+    let alreadyWonToday = false;
+
+    const columns = {
+      ru: ["ПРЕДМЕТ", "ЦЕНА", "ТИП", "ТЕГИ", "ДАЛЬНОСТЬ", "КУЛДАУН", "МАНА", "КАЧЕСТВО"],
+      en: ["ITEM", "COST", "TYPE", "TAGS", "RANGE", "COOLDOWN", "MANA", "QUALITY"]
+    };
+
+    const text = {
+      ru: {
+        title: "УГАДАЙ СЕГОДНЯШНИЙ<br>ПРЕДМЕТ ИЗ DOTA 2!",
+        subtitle: "ВВЕДИТЕ ЛЮБОЙ ПРЕДМЕТ,<br>ЧТОБЫ НАЧАТЬ.",
+        placeholder: "Введите имя предмета...",
+        noItem: "Такого предмета нет в списке.",
+        duplicate: "Ты уже вводил этот предмет.",
+        correct: "Верно. Сегодняшний предмет — ",
+        wrong: "Нет, пробуй дальше.",
+        loadError: "Не смог загрузить items.json. Открой через локальный сервер или GitHub Pages.",
+        stats: "Статистика",
+        help: "Как играть",
+        mode: "Это уже режим предметов.",
+        streak: "Текущий винстрик: ",
+        played: "Игр",
+        wins: "Побед",
+        winrate: "Винрейт",
+        currentStreak: "Винстрик",
+        maxStreak: "Макс. серия",
+        guesses: "Попыток всего",
+        resetStats: "Сбросить статистику",
+        resetDone: "Статистика сброшена."
+      },
+      en: {
+        title: "GUESS TODAY'S<br>DOTA 2 ITEM!",
+        subtitle: "TYPE ANY ITEM<br>TO START.",
+        placeholder: "Type item name...",
+        noItem: "Item not found.",
+        duplicate: "You already guessed this item.",
+        correct: "Correct. Today's item is ",
+        wrong: "No, try again.",
+        loadError: "Could not load items.json. Open it via local server or GitHub Pages.",
+        stats: "Statistics",
+        help: "How to play",
+        mode: "This is already items mode.",
+        streak: "Current streak: ",
+        played: "Played",
+        wins: "Wins",
+        winrate: "Winrate",
+        currentStreak: "Streak",
+        maxStreak: "Max streak",
+        guesses: "Total guesses",
+        resetStats: "Reset stats",
+        resetDone: "Stats reset."
+      }
+    };
+
+    function todayId(offsetDays = 0) {
+      const d = new Date();
+      d.setUTCDate(d.getUTCDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function seedFromDate(dateString) {
+      return Number(dateString.replaceAll("-", ""));
+    }
+
+    function seededIndex(seed, length) {
+      const x = Math.sin(seed) * 10000;
+      return Math.abs(Math.floor((x - Math.floor(x)) * length)) % length;
+    }
+
+    function normalizeItem(raw, key) {
+      const image = raw.image || raw.img || raw.icon || "";
+
+      return {
+        key: raw.key || key,
+        name: raw.name || key,
+        image: fixImagePath(image),
+        cost: raw.ItemCost ?? raw.cost ?? "",
+        behavior: raw.AbilityBehavior ?? raw.behavior ?? "",
+        quality: raw.ItemQuality ?? raw.quality ?? "",
+        cooldown: raw.AbilityCooldown ?? raw.cooldown ?? "",
+        mana: raw.AbilityManaCost ?? raw.mana ?? "",
+        range: raw.AbilityCastRange ?? raw.range ?? "",
+        tags: raw.ItemShopTags ?? raw.tags ?? ""
+      };
+    }
+
+    function fixImagePath(path) {
+      if (!path) return "";
+      path = String(path).replace(/\\/g, "/");
+
+      if (path.startsWith("http")) return path;
+      if (path.startsWith("./")) return path;
+      if (path.startsWith("/")) return "." + path;
+
+      return "./" + path;
+    }
+
+    function loadProgress() {
+      try {
+        const data = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+        if (data.date !== todayId()) return null;
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveProgress() {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+        date: todayId(),
+        guesses: [...guessed],
+        won: alreadyWonToday
+      }));
+    }
+
+    function defaultStats() {
+      return {
+        played: 0,
+        wins: 0,
+        currentStreak: 0,
+        maxStreak: 0,
+        totalGuesses: 0,
+        lastWinDate: null,
+        countedToday: false,
+        countedDate: null
+      };
+    }
+
+    function loadStats() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STATS_KEY) || "{}");
+        const stats = { ...defaultStats(), ...saved };
+
+        if (stats.countedDate !== todayId()) {
+          stats.countedToday = false;
+        }
+
+        return stats;
+      } catch {
+        return defaultStats();
+      }
+    }
+
+    function saveStats(stats) {
+      localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+      renderStreak();
+    }
+
+    function renderStreak() {
+      const stats = loadStats();
+      streakNumber.textContent = String(stats.currentStreak || 0);
+    }
+
+    function countWinResult() {
+      const stats = loadStats();
+
+      if (stats.countedToday && stats.countedDate === todayId()) return;
+
+      stats.played += 1;
+      stats.wins += 1;
+      stats.totalGuesses += guessed.size;
+      stats.countedToday = true;
+      stats.countedDate = todayId();
+
+      const yesterday = todayId(-1);
+
+      if (stats.lastWinDate === yesterday) {
+        stats.currentStreak += 1;
+      } else if (stats.lastWinDate === todayId()) {
+        stats.currentStreak = Math.max(1, stats.currentStreak);
+      } else {
+        stats.currentStreak = 1;
+      }
+
+      stats.lastWinDate = todayId();
+      stats.maxStreak = Math.max(stats.maxStreak, stats.currentStreak);
+
+      saveStats(stats);
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      langBtn.textContent = lang.toUpperCase();
+
+      document.querySelector("[data-i18n='title']").innerHTML = text[lang].title;
+      document.querySelector("[data-i18n='subtitle']").innerHTML = text[lang].subtitle;
+
+      input.placeholder = text[lang].placeholder;
+      localStorage.setItem(LANG_KEY, lang);
+
+      renderHeader();
+    }
+
+    function renderHeader() {
+      guessHeader.innerHTML = columns[lang]
+        .map(name => `<div class="guess-head-cell">${escapeHtml(name)}</div>`)
+        .join("");
+    }
+
+    async function init() {
+      applyLang();
+      renderStreak();
+
+      const res = await fetch(JSON_PATH);
+      if (!res.ok) throw new Error("items.json not found");
+
+      const json = await res.json();
+
+      items = Object.entries(json)
+        .map(([key, value]) => normalizeItem(value, key))
+        .filter(item => item.name && item.key);
+
+      items.sort((a, b) => a.name.localeCompare(b.name));
+
+      if (!items.length) {
+        throw new Error("items.json is empty");
+      }
+
+      answer = items[seededIndex(seedFromDate(todayId()), items.length)];
+
+      const progress = loadProgress();
+      if (progress) {
+        guessed = new Set(progress.guesses || []);
+        alreadyWonToday = Boolean(progress.won);
+
+        rerenderGuesses();
+
+        if (alreadyWonToday) {
+          setMessage(`${text[lang].correct}${answer.name}.`, "win");
+          lockWin();
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[s]));
+    }
+
+    function showSuggestions() {
+      const q = input.value.trim().toLowerCase();
+      suggestions.innerHTML = "";
+      selectedSuggestionIndex = -1;
+      currentSuggestions = [];
+
+      if (!q) {
+        suggestions.classList.remove("visible");
+        return;
+      }
+
+      currentSuggestions = items
+        .filter(item => item.name.toLowerCase().includes(q))
+        .slice(0, 9);
+
+      if (!currentSuggestions.length) {
+        suggestions.classList.remove("visible");
+        return;
+      }
+
+      currentSuggestions.forEach((item, index) => {
+        const el = document.createElement("div");
+        el.className = "suggestion";
+        el.dataset.index = index;
+        el.innerHTML = `
+          <img src="${item.image}" alt="">
+          <span>${escapeHtml(item.name)}</span>
+        `;
+        el.onclick = () => {
+          input.value = item.name;
+          suggestions.classList.remove("visible");
+          input.focus();
+        };
+        suggestions.appendChild(el);
+      });
+
+      suggestions.classList.add("visible");
+    }
+
+    function updateSuggestionSelection() {
+      const nodes = [...suggestions.querySelectorAll(".suggestion")];
+
+      nodes.forEach((node, index) => {
+        node.classList.toggle("active", index === selectedSuggestionIndex);
+      });
+
+      if (selectedSuggestionIndex >= 0 && currentSuggestions[selectedSuggestionIndex]) {
+        input.value = currentSuggestions[selectedSuggestionIndex].name;
+      }
+    }
+
+    function submitGuess() {
+      const q = input.value.trim().toLowerCase();
+
+      if (!q || !answer) return;
+
+      const item = items.find(i => i.name.toLowerCase() === q);
+
+      if (!item) {
+        setMessage(text[lang].noItem, "lose");
+        return;
+      }
+
+      if (guessed.has(item.key)) {
+        setMessage(text[lang].duplicate, "lose");
+        return;
+      }
+
+      guessed.add(item.key);
+      renderGuess(item);
+      board.classList.add("visible");
+
+      input.value = "";
+      suggestions.classList.remove("visible");
+      selectedSuggestionIndex = -1;
+      currentSuggestions = [];
+
+      if (item.key === answer.key) {
+        alreadyWonToday = true;
+        setMessage(`${text[lang].correct}${answer.name}.`, "win");
+        saveProgress();
+        countWinResult();
+        lockWin();
+      } else {
+        setMessage(text[lang].wrong, "");
+        saveProgress();
+      }
+    }
+
+    function lockWin() {
+      input.disabled = true;
+      sendBtn.disabled = true;
+      suggestions.classList.remove("visible");
+    }
+
+    function setMessage(message, type) {
+      messageEl.textContent = message;
+      messageEl.className = `message ${type || ""}`;
+    }
+
+    function compareText(a, b) {
+      a = cleanValue(a);
+      b = cleanValue(b);
+
+      if (!a && !b) return "ok";
+      if (!a || !b) return "bad";
+
+      if (a.toLowerCase() === b.toLowerCase()) return "ok";
+
+      const left = a.toLowerCase();
+      const right = b.toLowerCase();
+
+      if (left.includes(right) || right.includes(left)) return "near";
+
+      return "bad";
+    }
+
+    function compareNumber(a, b) {
+      a = firstNumber(a);
+      b = firstNumber(b);
+
+      if (a === null && b === null) return "ok";
+      if (a === null || b === null) return "bad";
+      if (a === b) return "ok";
+
+      const diff = Math.abs(a - b);
+
+      if (diff <= 500 && Math.max(a, b) >= 1000) return "near";
+      if (diff <= 10 && Math.max(a, b) < 1000) return "near";
+
+      return "bad";
+    }
+
+    function tagsOverlap(a, b) {
+      const aa = String(a || "").split(";").map(x => x.trim()).filter(Boolean);
+      const bb = String(b || "").split(";").map(x => x.trim()).filter(Boolean);
+
+      if (!aa.length && !bb.length) return "ok";
+      if (!aa.length || !bb.length) return "bad";
+
+      const overlap = aa.filter(x => bb.includes(x));
+
+      if (overlap.length === aa.length && aa.length === bb.length) return "ok";
+      if (overlap.length) return "near";
+
+      return "bad";
+    }
+
+    function renderGuess(item) {
+      const row = document.createElement("div");
+      row.className = "guess-row";
+
+      row.append(
+        square(`<img src="${item.image}" alt="${escapeHtml(item.name)}">`, "square-img"),
+        square(numWithArrow(item.cost, answer.cost), compareNumber(item.cost, answer.cost)),
+        square(typeLabel(item.behavior), compareText(typeLabel(item.behavior), typeLabel(answer.behavior))),
+        square(tagsLabel(item.tags), tagsOverlap(item.tags, answer.tags)),
+        square(numWithArrow(item.range, answer.range), compareNumber(item.range, answer.range)),
+        square(numWithArrow(item.cooldown, answer.cooldown), compareNumber(item.cooldown, answer.cooldown)),
+        square(numWithArrow(item.mana, answer.mana), compareNumber(item.mana, answer.mana)),
+        square(qualityLabel(item.quality), compareText(item.quality, answer.quality))
+      );
+
+      guessesEl.prepend(row);
+      board.classList.add("visible");
+    }
+
+    function rerenderGuesses() {
+      guessesEl.innerHTML = "";
+
+      for (const key of guessed) {
+        const item = items.find(i => i.key === key);
+        if (item) renderGuess(item);
+      }
+
+      board.classList.toggle("visible", guessed.size > 0);
+    }
+
+    function square(content, result = "") {
+      const div = document.createElement("div");
+
+      let cls = "square";
+
+      if (result === "ok") cls += " square-good";
+      else if (result === "near") cls += " square-near";
+      else if (result === "bad") cls += " square-bad";
+      else if (result) cls += " " + result;
+
+      div.className = cls;
+      div.innerHTML = `<div class="square-content"><div>${content}</div></div>`;
+
+      return div;
+    }
+
+    function cleanValue(value) {
+      const v = String(value ?? "").trim();
+      if (!v || v === "-") return "";
+      return v;
+    }
+
+    function firstNumber(value) {
+      const match = String(value ?? "").match(/-?\d+(\.\d+)?/);
+      return match ? Number(match[0]) : null;
+    }
+
+    function numWithArrow(guessValue, answerValue) {
+      const g = firstNumber(guessValue);
+      const a = firstNumber(answerValue);
+
+      if (g === null) return "-";
+      if (a === null || g === a) return String(trimNumber(g));
+
+      const arrow = a > g ? "⬆" : "⬇";
+      return `${trimNumber(g)} <span class="square-arrow">${arrow}</span>`;
+    }
+
+    function trimNumber(n) {
+      return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+    }
+
+    function typeLabel(behavior) {
+      const b = String(behavior || "").toLowerCase();
+
+      if (b.includes("passive")) return "Passive";
+      if (b.includes("toggle")) return "Toggle";
+      if (b.includes("point")) return "Point";
+      if (b.includes("unit_target")) return "Unit";
+      if (b.includes("no_target")) return "No target";
+
+      return "-";
+    }
+
+    function tagsLabel(tags) {
+      const arr = String(tags || "")
+        .split(";")
+        .map(x => x.trim())
+        .filter(Boolean);
+
+      if (!arr.length) return "-";
+
+      return arr
+        .slice(0, 2)
+        .map(tag => tag.replaceAll("_", " "))
+        .join("<br>");
+    }
+
+    function qualityLabel(value) {
+      if (!value || value === "-") return "-";
+
+      const map = {
+        common: "Common",
+        component: "Component",
+        rare: "Rare",
+        epic: "Epic",
+        artifact: "Artifact",
+        consumable: "Consumable"
+      };
+
+      return map[String(value).toLowerCase()] || escapeHtml(value);
+    }
+
+    function openModal(title, html) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modalBackdrop.classList.add("visible");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("visible");
+    }
+
+    function markdownToHtml(md) {
+      const lines = String(md).split("\n");
+      let html = "";
+      let inList = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+
+        if (!line) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          continue;
+        }
+
+        if (line.startsWith("## ")) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += `<h2>${formatInline(line.slice(3))}</h2>`;
+          continue;
+        }
+
+        if (line.startsWith("# ")) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += `<h1>${formatInline(line.slice(2))}</h1>`;
+          continue;
+        }
+
+        if (line.startsWith("- ")) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          html += `<li>${formatInline(line.slice(2))}</li>`;
+          continue;
+        }
+
+        if (line.startsWith("> ")) {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += `<p>${formatInline(line.slice(2))}</p>`;
+          continue;
+        }
+
+        if (inList) {
+          html += "</ul>";
+          inList = false;
+        }
+
+        html += `<p>${formatInline(line)}</p>`;
+      }
+
+      if (inList) html += "</ul>";
+
+      return html;
+    }
+
+    function formatInline(str) {
+      return escapeHtml(str)
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/_(.*?)_/g, "<em>$1</em>");
+    }
+
+    async function showHelp() {
+      const path = lang === "ru" ? "./assets/howtoplay_ru.md" : "./assets/howtoplay_en.md";
+
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw new Error("help file not found");
+
+        const md = await res.text();
+        openModal(text[lang].help, markdownToHtml(md));
+      } catch {
+        openModal(text[lang].help, `
+          <p>${lang === "ru"
+            ? "Файл howtoplay не загрузился. Проверь путь assets/howtoplay_ru.md."
+            : "Could not load howtoplay file. Check assets/howtoplay_en.md."}</p>
+        `);
+      }
+    }
+
+    function showStats() {
+      const stats = loadStats();
+      const winrate = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
+
+      openModal(text[lang].stats, `
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-num">${stats.played}</span>
+            <span class="stat-label">${text[lang].played}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">${stats.wins}</span>
+            <span class="stat-label">${text[lang].wins}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">${winrate}%</span>
+            <span class="stat-label">${text[lang].winrate}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">${stats.currentStreak}</span>
+            <span class="stat-label">${text[lang].currentStreak}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">${stats.maxStreak}</span>
+            <span class="stat-label">${text[lang].maxStreak}</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">${stats.totalGuesses}</span>
+            <span class="stat-label">${text[lang].guesses}</span>
+          </div>
+        </div>
+        <p style="margin-top:14px;">
+          <button id="resetStatsBtn" style="
+            width:100%;
+            border:1px solid rgba(76,132,147,.7);
+            background:rgba(15,35,42,.8);
+            color:#fff;
+            font-weight:900;
+            padding:10px;
+            cursor:pointer;
+          ">${text[lang].resetStats}</button>
+        </p>
+      `);
+
+      setTimeout(() => {
+        const btn = document.getElementById("resetStatsBtn");
+        if (!btn) return;
+
+        btn.onclick = () => {
+          localStorage.removeItem(STATS_KEY);
+          renderStreak();
+          openModal(text[lang].stats, `<p>${text[lang].resetDone}</p>`);
+        };
+      }, 0);
+    }
+
+    input.addEventListener("input", showSuggestions);
+
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitGuess();
+        return;
+      }
+
+      if (e.key === "Escape") {
+        suggestions.classList.remove("visible");
+        selectedSuggestionIndex = -1;
+        return;
+      }
+
+      if (!suggestions.classList.contains("visible")) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        selectedSuggestionIndex = Math.min(selectedSuggestionIndex + 1, currentSuggestions.length - 1);
+        updateSuggestionSelection();
+      }
+
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        selectedSuggestionIndex = Math.max(selectedSuggestionIndex - 1, 0);
+        updateSuggestionSelection();
+      }
+    });
+
+    sendBtn.addEventListener("click", submitGuess);
+    helpBtn.addEventListener("click", showHelp);
+    statsBtn.addEventListener("click", showStats);
+
+    streakBtn.addEventListener("click", () => {
+      const stats = loadStats();
+      openModal("Streak", `<p>${text[lang].streak}<strong>${stats.currentStreak}</strong></p>`);
+    });
+
+    itemsModeBtn.addEventListener("click", () => {
+      setMessage(text[lang].mode, "");
+    });
+
+    langBtn.addEventListener("click", () => {
+      lang = lang === "ru" ? "en" : "ru";
+      applyLang();
+      rerenderGuesses();
+    });
+
+    modalClose.addEventListener("click", closeModal);
+
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrap")) {
+        suggestions.classList.remove("visible");
+      }
+    });
+
+    init().catch(err => {
+      console.error(err);
+      setMessage(text[lang].loadError, "lose");
+    });
+  </script>
+</body>
+</html>
